@@ -1,0 +1,20 @@
+{
+  "header": {
+    "sample_start": "2026-01-01",
+    "sample_end": "2026-11-27",
+    "collect_day": "2026-11-27",
+    "filler": "易汉辉"
+  },
+  "items": [
+    {
+      "platform": "小红书",
+      "url": "",
+      "screenshot": "",
+      "visible_title": "（在此抄录可见标题，不要改写）",
+      "visible_text": "（在此粘贴页面或公开搜索结果中当时可见的文案。不要编造点赞、粉丝或日期。）",
+      "visible_text_source": "本地粘贴的可见文案",
+      "account_key": "account-A",
+      "extra_remark": "示例条目，运行前请替换为真实可见材料"
+    }
+  ]
+}
