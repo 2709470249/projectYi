@@ -60,3 +60,10 @@ ocr/output/
 
 # Local backup created during ongoing work (keep on disk, do not publish)
 _backup_before_ocr_*/
+# 对照表可能含账号标识或链接，不入库、不入论文、不推送
+**/公开笔记试录对照表*.xlsx
+
+# 自动试录运行时的原始摘录与日志（可能含链接）
+tools/auto-trial/logs/
+tools/auto-trial/raw/
+tools/auto-trial/out/

@@ -6,6 +6,8 @@ server:
       force: true
 
 spring:
+  config:
+    import: optional:file:./application-local.yml,optional:classpath:application-local.yml
   application:
     name: topic-system
   datasource:

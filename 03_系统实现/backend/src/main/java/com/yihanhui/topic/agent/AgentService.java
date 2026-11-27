@@ -8,7 +8,6 @@ import com.yihanhui.topic.dto.AgentStatusVO;
 import com.yihanhui.topic.dto.RetrievalDraftVO;
 import com.yihanhui.topic.dto.TopicDraftVO;
 import com.yihanhui.topic.entity.AgentLog;
-import com.yihanhui.topic.entity.SysDictItem;
 import com.yihanhui.topic.mapper.AgentLogMapper;
 import com.yihanhui.topic.security.SecurityUtils;
 import com.yihanhui.topic.security.UserPrincipal;
@@ -84,7 +83,7 @@ public class AgentService {
             try {
                 String raw = modelClient.chatJson(prompts.topicSystemPrompt(), modelInput);
                 long took = System.currentTimeMillis() - start;
-                TopicDraftVO vo = topicDraftFromModel(raw, took);
+                TopicDraftVO vo = topicDraftFromModel(raw, text, took);
                 record(current, "DRAFT_TOPIC", "MODEL", text, raw, took, 1, null);
                 return annotateOcrDraft(vo, fromOcr);
             } catch (Exception e) {
@@ -142,7 +141,7 @@ public class AgentService {
 
     // ---------------- 模型结果 -> 草稿 ----------------
 
-    private TopicDraftVO topicDraftFromModel(String raw, long took) throws Exception {
+    private TopicDraftVO topicDraftFromModel(String raw, String sourceText, long took) throws Exception {
         JsonNode json = parseModelJson(raw);
         List<String> notes = new ArrayList<>();
         LocalDate today = LocalDate.now();
@@ -156,16 +155,16 @@ public class AgentService {
             notes.add("未识别出核心卖点，请手动填写");
         }
 
-        CodeLabel platform = pick("PLATFORM", textOf(json, "platform"));
-        CodeLabel category = pick("CATEGORY", textOf(json, "category"));
-        CodeLabel tier = pick("FOLLOWER_TIER", textOf(json, "followerTier"));
-        CodeLabel scene = pick("SCENE", textOf(json, "scene"));
-        CodeLabel hook = pick("HOOK", textOf(json, "hook"));
-        noteUnmapped(notes, "平台", textOf(json, "platform"), platform);
-        noteUnmapped(notes, "品类", textOf(json, "category"), category);
-        noteUnmapped(notes, "粉丝量级", textOf(json, "followerTier"), tier);
-        noteUnmapped(notes, "内容场景", textOf(json, "scene"), scene);
-        noteUnmapped(notes, "钩子类型", textOf(json, "hook"), hook);
+        DictFieldAligner.AlignResult platform = alignField("PLATFORM", textOf(json, "platform"), sourceText);
+        DictFieldAligner.AlignResult category = alignField("CATEGORY", textOf(json, "category"), sourceText);
+        DictFieldAligner.AlignResult tier = alignField("FOLLOWER_TIER", textOf(json, "followerTier"), sourceText);
+        DictFieldAligner.AlignResult scene = alignField("SCENE", textOf(json, "scene"), sourceText);
+        DictFieldAligner.AlignResult hook = alignField("HOOK", textOf(json, "hook"), sourceText);
+        addAlignNote(notes, "平台", platform);
+        addAlignNote(notes, "品类", category);
+        addAlignNote(notes, "粉丝量级", tier);
+        addAlignNote(notes, "内容场景", scene);
+        addAlignNote(notes, "钩子类型", hook);
 
         String dateText = textOf(json, "publishDateText");
         LocalDate publishDate = dateResolver.resolve(dateText, today);
@@ -204,14 +203,14 @@ public class AgentService {
 
         String mode = "NEW_CATEGORY".equalsIgnoreCase(textOf(json, "mode"))
                 ? "NEW_CATEGORY" : "SAME_CATEGORY";
-        CodeLabel platform = pick("PLATFORM", textOf(json, "platform"));
-        CodeLabel category = pick("CATEGORY", textOf(json, "category"));
-        CodeLabel scene = pick("SCENE", textOf(json, "scene"));
-        CodeLabel hook = pick("HOOK", textOf(json, "hook"));
-        noteUnmapped(notes, "平台", textOf(json, "platform"), platform);
-        noteUnmapped(notes, "品类", textOf(json, "category"), category);
-        noteUnmapped(notes, "内容场景", textOf(json, "scene"), scene);
-        noteUnmapped(notes, "钩子类型", textOf(json, "hook"), hook);
+        DictFieldAligner.AlignResult platform = alignField("PLATFORM", textOf(json, "platform"), original);
+        DictFieldAligner.AlignResult category = alignField("CATEGORY", textOf(json, "category"), original);
+        DictFieldAligner.AlignResult scene = alignField("SCENE", textOf(json, "scene"), original);
+        DictFieldAligner.AlignResult hook = alignField("HOOK", textOf(json, "hook"), original);
+        addAlignNote(notes, "平台", platform);
+        addAlignNote(notes, "品类", category);
+        addAlignNote(notes, "内容场景", scene);
+        addAlignNote(notes, "钩子类型", hook);
         String selling = trim(textOf(json, "sellingPoint"), 120);
         String keyword = trim(textOf(json, "keyword"), 80);
 
@@ -351,54 +350,24 @@ public class AgentService {
         }
     }
 
-    /**
-     * 把模型给的标签或编码换算成词表里的真实编码。
-     * 不是当前启用选项的一律返回 null，绝不让模型造出词表外的值。
-     */
-    private CodeLabel pick(String type, String raw) {
-        if (raw == null || raw.isBlank()) {
+    private DictFieldAligner.AlignResult alignField(String type, String raw, String sourceText) {
+        return DictFieldAligner.align(type, raw, sourceText, dictService.listByType(type, false));
+    }
+
+    private void addAlignNote(List<String> notes, String fieldName, DictFieldAligner.AlignResult result) {
+        String note = result.note(fieldName);
+        if (note != null) {
+            notes.add(note);
+        }
+    }
+
+    private CodeLabel pickByKeyword(String type, String text) {
+        DictFieldAligner.CodeLabel picked = DictFieldAligner.findInText(
+                type, text, dictService.listByType(type, false));
+        if (picked.code() == null) {
             return CodeLabel.empty();
         }
-        String value = raw.trim();
-        for (SysDictItem item : dictService.listByType(type, false)) {
-            if (item.getItemCode().equalsIgnoreCase(value) || item.getItemLabel().equals(value)) {
-                return new CodeLabel(item.getItemCode(), item.getItemLabel());
-            }
-        }
-        // 容忍连字符/空格差异，如 1万-10万 与 1万–10万
-        String normalized = normalize(value);
-        for (SysDictItem item : dictService.listByType(type, false)) {
-            if (normalize(item.getItemLabel()).equals(normalized)
-                    || normalize(item.getItemLabel()).contains(normalized) && normalized.length() >= 2) {
-                return new CodeLabel(item.getItemCode(), item.getItemLabel());
-            }
-        }
-        return CodeLabel.empty();
-    }
-
-    /** 模型给了值但不在启用词表里：明确提示，而不是悄悄丢掉 */
-    private void noteUnmapped(List<String> notes, String fieldName, String raw, CodeLabel picked) {
-        if (raw != null && !raw.isBlank() && picked.code() == null) {
-            notes.add("识别的" + fieldName + "「" + trim(raw, 20) + "」不在词表，请手动选择");
-        }
-    }
-
-    private CodeLabel pickByKeyword(String type, String text) {        if (text == null) {
-            return CodeLabel.empty();
-        }
-        String normalizedText = normalize(text);
-        for (SysDictItem item : dictService.listByType(type, false)) {
-            String label = normalize(item.getItemLabel());
-            if (!label.isEmpty() && normalizedText.contains(label)) {
-                return new CodeLabel(item.getItemCode(), item.getItemLabel());
-            }
-        }
-        return CodeLabel.empty();
-    }
-
-    private String normalize(String value) {
-        return value == null ? "" : value.replaceAll("[\\s\\u3000]", "")
-                .replace('–', '-').replace('—', '-').replace('－', '-').replace('~', '-');
+        return new CodeLabel(picked.code(), picked.label());
     }
 
     private JsonNode parseModelJson(String raw) throws Exception {

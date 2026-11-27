@@ -32,6 +32,9 @@ public class AgentPrompts {
                 - publishDateText：把用户原文里的时间说法原样放进来（如"下周三""11月25日"），
                   没有就填 ""。不要自己换算成日期，日期由系统规则计算。
                 所有无法判断的字段一律输出空字符串，绝对不要猜测或编造。
+                原文说法不在上述列表中时，不要改写成另一个列表项。
+                例如原文是「通勤穿搭」且列表里没有这一项，scene 必须填 ""，不能改成「场景种草」。
+                明确同义说法应对到列表项：钩子「痛点开场」选「痛点」；品类「服装配饰」选「服饰」。
                 """.formatted(labels("PLATFORM"), labels("CATEGORY"), labels("FOLLOWER_TIER"),
                 labels("SCENE"), labels("HOOK"));
     }

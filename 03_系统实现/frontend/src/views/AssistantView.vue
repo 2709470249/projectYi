@@ -110,7 +110,7 @@
             <div v-for="field in topicFields" :key="field.label" class="field-row">
               <span class="field-label">{{ field.label }}</span>
               <span v-if="field.value" class="field-value" :class="{ multiline: field.multiline }">{{ field.value }}</span>
-              <span v-else class="field-empty">未识别，需手填</span>
+              <span v-else class="field-empty">已留空，请在登记页确认</span>
             </div>
           </div>
 
