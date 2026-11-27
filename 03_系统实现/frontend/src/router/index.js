@@ -13,6 +13,7 @@ const routes = [
       { path: 'topics/:id', name: 'topic-detail', component: () => import('../views/TopicDetailView.vue'), meta: { title: '选题详情' } },
       { path: 'topics/:id/edit', name: 'topic-edit', component: () => import('../views/TopicFormView.vue'), meta: { title: '修改选题' } },
       { path: 'assistant', name: 'assistant', component: () => import('../views/AssistantView.vue'), meta: { title: '智能助手' } },
+      { path: 'platform-login', name: 'platform-login', component: () => import('../views/PlatformLoginView.vue'), meta: { title: '平台登录确认' } },
       { path: 'retrieval', name: 'retrieval', component: () => import('../views/RetrievalView.vue'), meta: { title: '相近选题调取' } },
       { path: 'pending', name: 'pending', component: () => import('../views/PendingView.vue'), meta: { title: '待回流' } },
       { path: 'hot-topics', name: 'hot-topics', component: () => import('../views/HotTopicsView.vue'), meta: { title: '热点参考' } },

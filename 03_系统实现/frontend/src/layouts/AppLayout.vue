@@ -102,6 +102,7 @@ const merchantMenus = [
     label: '内容决策',
     items: [
       { path: '/assistant', title: '智能助手', icon: 'MagicStick' },
+      { path: '/platform-login', title: '平台登录确认', icon: 'Key' },
       { path: '/retrieval', title: '相近选题调取', icon: 'Aim' },
       { path: '/pending', title: '待回流', icon: 'Clock' },
       { path: '/hot-topics', title: '热点参考', icon: 'TrendCharts' }

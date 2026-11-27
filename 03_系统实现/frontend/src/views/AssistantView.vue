@@ -15,6 +15,14 @@
       </div>
     </div>
 
+    <el-alert type="info" :closable="false" show-icon class="login-hint">
+      <template #title>
+        采集公开笔记前，建议先
+        <router-link to="/platform-login">完成平台登录确认</router-link>
+        。扫码在官方页面或官方 App 中完成；本系统只记录确认状态，不代替平台登录，也无法绕过平台拦截。
+      </template>
+    </el-alert>
+
     <div class="agent-tabs">
       <button class="agent-tab" :class="{ active: tab === 'topic' }" @click="tab = 'topic'">
         <strong>智能登记</strong>
@@ -429,6 +437,8 @@ onMounted(loadStatus)
 .status-box { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .status-note { font-size: 11.5px; color: var(--muted); }
 
+.login-hint { margin-bottom: 16px; }
+.login-hint :deep(.el-alert__title) { font-size: 13px; line-height: 1.7; font-weight: 400; }
 .agent-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; max-width: 620px; }
 .agent-tab { text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: all .15s; }
 .agent-tab strong { font-size: 13px; font-weight: 600; }
