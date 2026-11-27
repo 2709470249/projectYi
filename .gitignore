@@ -1,0 +1,62 @@
+# Dependencies and build artifacts
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+target/
+**/target/
+
+# H2 databases and local data directories
+**/*.mv.db
+**/*.trace.db
+**/*.lock.db
+**/data/
+**/data_backup_*/
+
+# Secrets and local overrides
+密钥/
+**/密钥/
+.env
+.env.*
+!.env.example
+application-local.yml
+**/application-local.yml
+*.pem
+*.key
+*.p12
+*.jks
+
+# IDE / OS
+.idea/
+**/.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Logs
+logs/
+**/logs/
+*.log
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+venv/
+.venv/
+**/venv/
+**/.venv/
+*.egg-info/
+
+# User-uploaded screenshots and OCR temp files
+screenshots/
+**/uploads/
+ocr/tmp/
+ocr/temp/
+ocr/output/
+*.tmp
+
+# Local backup created during ongoing work (keep on disk, do not publish)
+_backup_before_ocr_*/

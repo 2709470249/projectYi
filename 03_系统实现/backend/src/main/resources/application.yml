@@ -1,0 +1,67 @@
+server:
+  port: 8081
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: topic-system
+  datasource:
+    url: jdbc:h2:file:./data/topic_system_extract;MODE=MySQL;DATABASE_TO_LOWER=TRUE;AUTO_SERVER=FALSE;NON_KEYWORDS=USER
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-h2.sql
+      encoding: UTF-8
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  servlet:
+    multipart:
+      max-file-size: 6MB
+      max-request-size: 6MB
+  jackson:
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:topic-system-thesis-demo-secret-key-2026-change-me-in-production}
+    expire-seconds: 28800
+  scoring:
+    threshold-n: 8
+  retrieval:
+    max-limit: 20
+  sample:
+    max-per-account: 2
+  agent:
+    enabled: ${APP_AGENT_ENABLED:true}
+    base-url: ${APP_AGENT_BASE_URL:http://127.0.0.1:11434}
+    model: ${APP_AGENT_MODEL:qwen3:4b}
+    timeout-ms: 20000
+    max-input-chars: 1000
+    max-calls-per-minute: 10
+  ocr:
+    enabled: ${APP_OCR_ENABLED:true}
+    python: ${APP_OCR_PYTHON:python}
+    script: ${APP_OCR_SCRIPT:../ocr/ocr_extract.py}
+    timeout-ms: 30000
+    max-file-size-mb: 6
+
+logging:
+  level:
+    root: info
+    com.yihanhui.topic: info
