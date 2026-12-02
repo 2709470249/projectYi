@@ -1,0 +1,263 @@
+{
+  "round_id": "r4",
+  "started": "2026-11-30 18:23:50",
+  "finished": "2026-11-30 18:25:50",
+  "tz": "Asia/Shanghai",
+  "model": "qwen3:4b",
+  "num_ctx": 4096,
+  "rows": [
+    {
+      "id": "XHS-006",
+      "elapsed_sec": 22.6,
+      "ok": true,
+      "error": null,
+      "sellingPoint": "半围合隔断设计无需单独小黑屋即可拥有小天地，组团式布局避免对视尴尬，沉浸式学习环境提升专注力，满足安静又不孤单的学习需求",
+      "literal_match": false,
+      "char_count": 57,
+      "over_80": false,
+      "point_hits": [
+        {
+          "name": "半围合隔断",
+          "hit": true
+        },
+        {
+          "name": "组团式布局",
+          "hit": true
+        },
+        {
+          "name": "一起自习却互不打扰",
+          "hit": false
+        },
+        {
+          "name": "安静又不孤单",
+          "hit": true
+        }
+      ],
+      "points_hit": 3,
+      "points_total": 4,
+      "avoid_hits": [
+        {
+          "name": "写到一起自习",
+          "hit": false
+        }
+      ],
+      "key_facts": [
+        "半围合隔断刚刚好",
+        "不用单独小黑屋却能拥有小天地",
+        "组团式布局避免对视尴尬",
+        "沉浸式学习环境提升专注力",
+        "和大家一起自习，互不打扰，氛围感拉满",
+        "原来好的设计，是懂我们想要安静又不孤单的学习状态📚"
+      ],
+      "facts_content": "{\"keyFacts\": [\"半围合隔断刚刚好\", \"不用单独小黑屋却能拥有小天地\", \"组团式布局避免对视尴尬\", \"沉浸式学习环境提升专注力\"]}",
+      "title": "设计出这些桌子的人简直就是人才！",
+      "persona": "",
+      "raw_content": "{\"title\": \"设计出这些桌子的人简直就是人才！\", \"sellingPoint\": \"半围合隔断设计无需单独小黑屋即可拥有小天地，组团式布局避免对视尴尬，沉浸式学习环境提升专注力，满足安静又不孤单的学习需求\", \"persona\": \"\", \"category\": \"办公桌\", \"scene\": \"测评\", \"hook\": \"痛点\", \"publishDateText\": \"6天前\", \"likeCount\": \"81\", \"collectCount\": \"43\", \"commentCount\": \"2\", \"followerCount\": \"1\", \"accountLabel\": \"\"}",
+      "eval_count": 172,
+      "total_duration_ns": 22551344442
+    },
+    {
+      "id": "XHS-007",
+      "elapsed_sec": 32.9,
+      "ok": true,
+      "error": null,
+      "sellingPoint": "坚毅号办公桌由威廉·埃文登在英国查塔姆设计制作，采用英国皇家海军'坚毅号'军舰的白橡木和红木打造，1879年赠予漂亮国总统海斯，面板雕刻美国国徽用于遮挡罗斯福腿支架和秘密保险箱，桌子底下有秘密通道和呼叫服务按钮",
+      "literal_match": false,
+      "char_count": 100,
+      "over_80": true,
+      "point_hits": [
+        {
+          "name": "白宫坚毅号",
+          "hit": true
+        },
+        {
+          "name": "白宫",
+          "hit": false
+        },
+        {
+          "name": "退役军舰木料",
+          "hit": false
+        },
+        {
+          "name": "军舰/木料",
+          "hit": true
+        },
+        {
+          "name": "漂亮国总统使用",
+          "hit": true
+        },
+        {
+          "name": "见证重大决定",
+          "hit": false
+        }
+      ],
+      "points_hit": 3,
+      "points_total": 6,
+      "avoid_hits": [
+        {
+          "name": "文末富人/权利象征",
+          "hit": false
+        },
+        {
+          "name": "写成美国总统",
+          "hit": false
+        }
+      ],
+      "key_facts": [
+        "坚毅号办公桌由威廉·埃文登在英国查塔姆设计制作",
+        "采用英国皇家海军'坚毅号'军舰的白橡木和红木打造",
+        "1879年赠予漂亮国总统海斯",
+        "面板雕刻美国国徽，用于遮挡罗斯福腿支架和秘密保险箱",
+        "桌子底下有秘密通道和呼叫服务按钮"
+      ],
+      "facts_content": "{\"keyFacts\": [\"坚毅号办公桌由威廉·埃文登在英国查塔姆设计制作\", \"采用英国皇家海军'坚毅号'军舰的白橡木和红木打造\", \"1879年赠予美国总统海斯\", \"面板雕刻美国国徽，用于遮挡罗斯福腿支架和秘密保险箱\", \"桌子底下有秘密通道和呼叫服务按钮\", \"中国富人定做作为权利象征\"]}",
+      "title": "白宫书桌的权利美学",
+      "persona": "",
+      "raw_content": "{\"title\": \"白宫书桌的权利美学\", \"sellingPoint\": \"坚毅号办公桌由威廉·埃文登在英国查塔姆设计制作，采用英国皇家海军'坚毅号'军舰的白橡木和红木打造，1879年赠予美国总统海斯，面板雕刻美国国徽用于遮挡罗斯福腿支架和秘密保险箱，桌子底下有秘密通道和呼叫服务按钮\", \"persona\": \"\", \"category\": \"办公桌\", \"scene\": \"历史故事\", \"hook\": \"痛点\", \"publishDateText\": \"04-11\", \"likeCount\": \"71\", \"collectCount\": \"21\", \"commentCount\": \"4\", \"followerCount\": \"1215\", \"accountLabel\": \"\"}",
+      "eval_count": 269,
+      "total_duration_ns": 32903744077
+    },
+    {
+      "id": "XHS-008",
+      "elapsed_sec": 22.7,
+      "ok": true,
+      "error": null,
+      "sellingPoint": "办公桌布置后成为治愈系工位，但桌面空间被压缩导致零碎物品归类困难，求大神指教",
+      "literal_match": false,
+      "char_count": 36,
+      "over_80": false,
+      "point_hits": [
+        {
+          "name": "样板间改成治愈系",
+          "hit": true
+        },
+        {
+          "name": "幸福感上升",
+          "hit": false
+        },
+        {
+          "name": "无效收纳/桌面被挤占",
+          "hit": true
+        },
+        {
+          "name": "求教",
+          "hit": true
+        }
+      ],
+      "points_hit": 3,
+      "points_total": 4,
+      "avoid_hits": [],
+      "key_facts": [
+        "刚搬进样板间时是冷冰冰的样板间",
+        "布置后成为治愈系工位",
+        "桌面空间被压缩导致无效收纳",
+        "零碎物品归类困难",
+        "求大神指教",
+        "绿植一摆、桌垫一铺、零食一放，打工的幸福感确实直线飙升"
+      ],
+      "facts_content": "{\"keyFacts\": [\"刚搬进样板间时是冷冰冰的样板间\", \"布置后成为治愈系工位\", \"桌面空间被压缩导致无效收纳\", \"零碎物品归类困难\", \"求大神指教\"]}",
+      "title": "听劝！工位改造2.0收纳陷入瓶颈 求爆改",
+      "persona": "",
+      "raw_content": "{\"title\": \"听劝！工位改造2.0收纳陷入瓶颈 求爆改\", \"sellingPoint\": \"办公桌布置后成为治愈系工位，但桌面空间被压缩导致零碎物品归类困难，求大神指教\", \"persona\": \"\", \"category\": \"办公桌改造\", \"scene\": \"求教\", \"hook\": \"痛点\", \"publishDateText\": \"10-06\", \"likeCount\": \"153\", \"collectCount\": \"54\", \"commentCount\": \"35\", \"followerCount\": \"93\", \"accountLabel\": \"\"}",
+      "eval_count": 185,
+      "total_duration_ns": 22703919912
+    },
+    {
+      "id": "XHS-009",
+      "elapsed_sec": 20.9,
+      "ok": true,
+      "error": null,
+      "sellingPoint": "屏风工位定制带床屏风工位，提供的办公空间解决方案",
+      "literal_match": false,
+      "char_count": 23,
+      "over_80": false,
+      "point_hits": [
+        {
+          "name": "可定制",
+          "hit": true
+        },
+        {
+          "name": "带床屏风工位",
+          "hit": true
+        }
+      ],
+      "points_hit": 2,
+      "points_total": 2,
+      "avoid_hits": [
+        {
+          "name": "标题硬拼",
+          "hit": false
+        },
+        {
+          "name": "短正文几乎原样拼接",
+          "hit": true
+        }
+      ],
+      "key_facts": [
+        "屏风工位定制",
+        "带床屏风工位"
+      ],
+      "facts_content": "{\"keyFacts\": [\"屏风工位定制\", \"带床屏风工位\"]}",
+      "title": "神仙带床屏风工位，或许这才是员工第二个家",
+      "persona": "",
+      "raw_content": "{\"title\": \"神仙带床屏风工位，或许这才是员工第二个家\", \"sellingPoint\": \"屏风工位定制带床屏风工位，提供员工第二个家的办公空间解决方案\", \"persona\": \"\", \"category\": \"办公家具\", \"scene\": \"测评\", \"hook\": \"痛点\", \"publishDateText\": \"05-09\", \"likeCount\": \"67\", \"collectCount\": \"45\", \"commentCount\": \"8\", \"followerCount\": \"3976\", \"accountLabel\": \"\"}",
+      "eval_count": 140,
+      "total_duration_ns": 20863773302
+    },
+    {
+      "id": "XHS-010",
+      "elapsed_sec": 21.2,
+      "ok": true,
+      "error": null,
+      "sellingPoint": "工位布置进度才百分之六十，植物翻了后决定重新整理桌面，换用大花瓶水培植物希望茁壮成长",
+      "literal_match": false,
+      "char_count": 40,
+      "over_80": false,
+      "point_hits": [
+        {
+          "name": "布置才六成",
+          "hit": true
+        },
+        {
+          "name": "翻盆",
+          "hit": true
+        },
+        {
+          "name": "重新布置",
+          "hit": true
+        },
+        {
+          "name": "大花瓶水培",
+          "hit": true
+        }
+      ],
+      "points_hit": 4,
+      "points_total": 4,
+      "avoid_hits": [
+        {
+          "name": "温馨提示当主判断",
+          "hit": false
+        },
+        {
+          "name": "人设写入卖点",
+          "hit": false
+        },
+        {
+          "name": "提到大花瓶/花瓶水培",
+          "hit": true
+        }
+      ],
+      "key_facts": [
+        "工位布置进度才百分之六十，植物翻了",
+        "决定重新整理桌面",
+        "换用大花瓶水培植物，希望茁壮成长"
+      ],
+      "facts_content": "{\"keyFacts\": [\"工位布置进度才百分之六十，植物翻了\", \"作为ENFJ处女座，决定重新整理桌面\", \"换用大花瓶水培植物，希望茁壮成长\"]}",
+      "title": "上班了，可以左滑帮我把桌面清理了吗🥹",
+      "persona": "ENFJ➕处女座",
+      "raw_content": "{\"title\": \"上班了，可以左滑帮我把桌面清理了吗🥹\", \"sellingPoint\": \"工位布置进度才百分之六十，植物翻了后决定重新整理桌面，换用大花瓶水培植物希望茁壮成长\", \"persona\": \"ENFJ➕处女座\", \"category\": \"办公桌布置\", \"scene\": \"桌面整理\", \"hook\": \"痛点\", \"publishDateText\": \"06-02\", \"likeCount\": \"103\", \"collectCount\": \"17\", \"commentCount\": \"13\", \"followerCount\": \"147\", \"accountLabel\": \"\"}",
+      "eval_count": 187,
+      "total_duration_ns": 21225720268
+    }
+  ]
+}

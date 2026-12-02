@@ -70,3 +70,6 @@ tools/auto-trial/logs/
 tools/auto-trial/raw/
 tools/auto-trial/out/
 tools/auto-trial/inputs/batch*.json
+
+# Local evaluation artifacts for the 105 gold-set (may include gold answers; do not publish)
+评测_105金标/
